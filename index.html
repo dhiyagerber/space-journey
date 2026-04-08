@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Race — How big is our solar system?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marvel:ital,wght@0,400;0,700;1,400&family=Varela+Round&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Fixed parallax starfield -->
+    <canvas id="starfield"></canvas>
+
+    <!-- Atmosphere overlay (fades as you scroll) -->
+    <div class="atmosphere-overlay" id="atmos"></div>
+
+    <!-- Hero header -->
+    <header class="site-header" id="site-header">
+        <div class="header-inner">
+            <div class="eyebrow">Space Race</div>
+            <h1>Journey<br>Through<br>Space</h1>
+            <p class="tagline">The universe is a vast place but how big is our solar system?</p>
+            <div class="scroll-prompt">
+                <svg class="scroll-arrow" viewBox="0 0 24 36" fill="none">
+                    <rect x="9" y="0" width="6" height="18" rx="3" fill="rgba(255,255,255,0.3)"/>
+                    <circle class="scroll-dot" cx="12" cy="6" r="3" fill="white"/>
+                </svg>
+                <span>scroll to explore</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- The scrollable journey -->
+    <main id="journey">
+        <div class="timeline-line"></div>
+        <!-- Milestones injected by JS -->
+    </main>
+
+    <!-- End of journey -->
+    <section class="end-section" id="end-section">
+        <div class="end-inner">
+            <h2 class="end-title">The Edge of Known Space</h2>
+            <p class="end-sub">And beyond this lies the vast expanse of interstellar space, stretching into infinity and human imagination.</p>
+            <p class="end-note">All distances are approximate. Everything in space is constantly moving. Scale is logarithmic for readability.</p>
+        </div>
+    </section>
+
+    <!-- Credit: fixed vertical on desktop, footer on mobile -->
+    <div class="credit-fixed" aria-hidden="true">Dhiya Gerber &nbsp;&vert;&nbsp; 2026</div>
+    <footer class="credit-footer">Dhiya Gerber &nbsp;&vert;&nbsp; 2026</footer>
+
+    <!-- Fixed HUD -->
+    <div class="hud" id="hud">
+        <div class="hud-inner">
+            <div class="hud-cell">
+                <div class="hud-label">Distance from Earth</div>
+                <div class="hud-value" id="hud-dist">0 km</div>
+            </div>
+            <div class="hud-sep"></div>
+            <div class="hud-cell">
+                <div class="hud-label">Scale</div>
+                <div class="hud-value" id="hud-scale">&mdash;</div>
+            </div>
+            <div class="hud-sep"></div>
+            <div class="hud-cell hud-cell--hide-sm">
+                <div class="hud-label">At the speed of light</div>
+                <div class="hud-value" id="hud-time">&mdash;</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rocket guide -->
+    <div class="rocket-wrap" id="rocket">
+        <svg class="rocket-svg" viewBox="0 0 28 54" xmlns="http://www.w3.org/2000/svg">
+            <!-- body -->
+            <path d="M14 2C14 2 5 16 5 31H23C23 16 14 2 14 2Z" fill="#dde2ff"/>
+            <!-- nose tint -->
+            <path d="M14 2C11 10 9 18 8 24H20C19 18 17 10 14 2Z" fill="#7eb8f7" opacity="0.55"/>
+            <!-- window -->
+            <circle cx="14" cy="21" r="4.2" fill="#05050f" stroke="#64dfdf" stroke-width="1.4"/>
+            <circle cx="13" cy="20" r="1.2" fill="rgba(100,223,223,0.4)"/>
+            <!-- left fin -->
+            <path d="M5 31L1 44L7.5 39L7.5 31Z" fill="#7eb8f7"/>
+            <!-- right fin -->
+            <path d="M23 31L27 44L20.5 39L20.5 31Z" fill="#7eb8f7"/>
+            <!-- engine bell -->
+            <rect x="8.5" y="37" width="11" height="5" rx="2" fill="#8898b8"/>
+            <!-- flame -->
+            <g class="rocket-flame">
+                <ellipse cx="14" cy="46" rx="5"   ry="7.5" fill="#ff9843" opacity="0.75"/>
+                <ellipse cx="14" cy="46" rx="3"   ry="5.5" fill="#ffd166" opacity="0.9"/>
+                <ellipse cx="14" cy="45" rx="1.4" ry="3.2" fill="white"   opacity="0.95"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-bar" id="progress-bar"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
